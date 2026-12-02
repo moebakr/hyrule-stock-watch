@@ -1,5 +1,5 @@
 // Service Worker: App-Hülle offline, Daten immer frisch aus dem Netz, Push vom PC anzeigen.
-const VERSION = "hsw-v1";
+const VERSION = "hsw-v2";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "vendor/supabase.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png"];
 

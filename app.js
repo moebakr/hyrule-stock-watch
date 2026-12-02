@@ -1,7 +1,7 @@
 // Hyrule Stock Watch – App (liest nur; geprüft wird auf dem PC alle 2 Minuten).
 (function () {
   const cfg = window.HYRULE_CONFIG || {};
-  const APP_VERSION = "hsw-v1";
+  const APP_VERSION = "hsw-v2";
   const DEMO = new URLSearchParams(location.search).has("demo");
   const $app = document.getElementById("app");
   const PRODUCTS = [
@@ -92,12 +92,16 @@
       .map(o => offerRow(o)).join("");
     const hints = offers.filter(o => !(o.direct && o.trusted)).sort((a, b) => (b.alertable - a.alertable) || (a.price || 1e9) - (b.price || 1e9));
     const failing = data.status.filter(s => (s.product === p.key) && s.ok === false);
+    const host = (s) => { try { return new URL(s.url).hostname.replace(/^www\./, ""); } catch (e) { return s.label; } };
+    const slowed = data.status.filter(s => s.product === p.key && s.slow_until && new Date(s.slow_until) > Date.now());
     const gid = "g-" + p.key;
     return `<section class="card">
       <header><h2>${esc(p.name)}</h2><div class="sub">${esc(p.sub)}</div></header>
       ${hero}
       <div class="rows">${rows || `<div class="empty">Noch keine Shop-Daten</div>`}</div>
-      ${failing.length ? `<div class="fail">Gerade nicht prüfbar: ${failing.map(s => `${esc(s.label)} <small>(${esc(s.error || "Fehler")})</small>`).join(", ")}</div>` : ""}
+      ${failing.length ? `<div class="fail">Gerade nicht prüfbar: ${failing.map(s => `${esc(host(s))} <small>(${esc(s.error || "Fehler")})</small>`).join(", ")}</div>` : ""}
+      ${slowed.length ? `<div class="slow">🐢 Gedrosselt nach Sperre (halbes Tempo, schont deine IP): ${slowed.map(s =>
+        `${esc(host(s))} <small>alle ${s.every_min} Min. bis ${esc(time(s.slow_until))}</small>`).join(", ")}</div>` : ""}
       ${hints.length ? `<details ${openGroups[gid] ? "open" : ""} data-g="${gid}"><summary>Preisvergleiche, Drittanbieter & Community (${hints.length})</summary>
         <div class="rows">${hints.slice(0, 25).map(o => offerRow(o, true)).join("")}</div></details>` : ""}
     </section>`;
