@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#174f3a"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="#d2b66c" stroke-width="10" opacity=".35"/>
+  <!-- Glocke -->
+  <path d="M256 104c-62 0-104 48-104 112v62c0 28-12 50-34 70h276c-22-20-34-42-34-70v-62c0-64-42-112-104-112z" fill="#d2b66c"/>
+  <rect x="236" y="80" width="40" height="34" rx="16" fill="#d2b66c"/>
+  <path d="M212 368a44 44 0 0 0 88 0z" fill="#d2b66c"/>
+  <!-- Kaufsignal: kleiner Haken -->
+  <circle cx="368" cy="140" r="58" fill="#0f1412"/>
+  <path d="M340 140l20 20 36-38" fill="none" stroke="#6fd39d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
